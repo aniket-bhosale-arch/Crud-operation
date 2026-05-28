@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Validator;
-// use Illuminate\Support\Facades\validator;
-use App\Models\Student;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
+use App\Models\Student;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\File;
 
 
@@ -45,7 +44,7 @@ class StudentController extends Controller
             $student->hobby =  $request->hobby;
             // $student->image =  $request->image;
             $student->gender =  $request->gender;
-            $student->password =  $request->password;
+            $student->password =  Hash::make($request->password);
             $student->save();
             
             // uploadimage
@@ -99,7 +98,7 @@ class StudentController extends Controller
             $student->hobby =  $request->hobby;
             // $student->image =  $request->image;
             $student->gender =  $request->gender;
-            $student->password =  $request->password;
+            $student->password =  Hash::make($request->password);
             $student->save();
             
             // uploadimage
